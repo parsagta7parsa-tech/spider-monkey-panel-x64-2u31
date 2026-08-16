@@ -1,0 +1,145 @@
+#include "PCH.hpp"
+#include "PanelBase.h"
+
+#include <Utils/colour_helpers.h>
+
+namespace
+{
+	class PanelDUI : public smp::PanelBase, public ui_element_instance, public CWindowImpl<PanelDUI>
+	{
+#pragma region PanelBase
+	protected:
+		DWORD GetColour(uint32_t type) final
+		{
+			static constexpr std::array guids =
+			{
+				&ui_color_text,
+				&ui_color_background,
+				&ui_color_highlight,
+				&ui_color_selection,
+			};
+
+			const auto guid = *guids[type];
+			const auto colour = m_callback->query_std_color(guid);
+			return smp::ColorrefToArgb(colour);
+		}
+
+		LOGFONT GetFont(uint32_t type) final
+		{
+			static constexpr std::array guids =
+			{
+				&ui_font_default,
+				&ui_font_tabs,
+				&ui_font_lists,
+				&ui_font_playlists,
+				&ui_font_statusbar,
+				&ui_font_console,
+			};
+
+			LOGFONT lf{};
+			const auto guid = *guids[type];
+			CFontHandle(m_callback->query_font_ex(guid)).GetLogFont(&lf);
+			return lf;
+		}
+
+		void NotifySizeLimitChanged() final
+		{
+			m_callback->on_min_max_info_change();
+		}
+#pragma endregion
+
+	public:
+		DECLARE_WND_CLASS_EX(L"smp_x64_class_dui", CS_VREDRAW | CS_HREDRAW | CS_DBLCLKS, -1);
+
+		PanelDUI(ui_element_config::ptr cfg, ui_element_instance_callback::ptr callback) : PanelBase(PanelType::DUI), m_callback(callback)
+		{
+			set_configuration(cfg);
+		}
+
+#pragma region static
+		static GUID g_get_guid()
+		{
+			return smp::guid::window_dui;
+		}
+
+		static GUID g_get_subclass()
+		{
+			return ui_element_subclass_utility;
+		}
+
+		static pfc::string8 g_get_description()
+		{
+			return "Customizable panel with JavaScript support.";
+		}
+
+		static ui_element_config::ptr g_get_default_configuration()
+		{
+			return ui_element_config::g_create_empty(g_get_guid());
+		}
+
+		static void g_get_name(pfc::string_base& out)
+		{
+			out = Component::name.data();
+		}
+#pragma endregion
+
+		BOOL ProcessWindowMessage(HWND wnd, uint32_t msg, WPARAM wp, LPARAM lp, LRESULT& lres, DWORD) override
+		{
+			switch (msg)
+			{
+			case WM_RBUTTONUP:
+			case WM_RBUTTONDOWN:
+			case WM_RBUTTONDBLCLK:
+			case WM_CONTEXTMENU:
+				if (m_callback->is_edit_mode_enabled())
+				{
+					return FALSE;
+				}
+				break;
+			}
+
+			lres = OnMessage(wnd, msg, wp, lp);
+			return TRUE;
+		}
+
+		bool edit_mode_context_menu_test(const POINT&, bool) final
+		{
+			return true;
+		}
+
+		ui_element_config::ptr get_configuration() final
+		{
+			ui_element_config_builder builder;
+			SaveSettings(&builder.m_stream, fb2k::noAbort);
+			return builder.finish(g_get_guid());
+		}
+
+		void edit_mode_context_menu_build(const POINT&, bool, HMENU p_menu, unsigned p_id_base) final
+		{
+			GenerateContextMenu(p_menu, p_id_base);
+		}
+
+		void edit_mode_context_menu_command(const POINT&, bool, unsigned p_id, unsigned p_id_base) final
+		{
+			ExecuteContextMenu(p_id, p_id_base);
+		}
+
+		void set_configuration(ui_element_config::ptr data) final
+		{
+			ui_element_config_parser parser(data);
+
+			// FIX: If window already created, DUI won't destroy it and create it again.
+			LoadSettings(&parser.m_stream, parser.get_remaining(), fb2k::noAbort, !!GetHWND());
+		}
+
+		void initialize_window(HWND parent)
+		{
+			Create(parent);
+		}
+
+	private:
+		ui_element_instance_callback::ptr m_callback;
+	};
+
+	FB2K_SERVICE_FACTORY(ui_element_impl<PanelDUI>);
+}

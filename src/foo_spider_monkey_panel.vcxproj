@@ -1,0 +1,432 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>15.0</VCProjectVersion>
+    <ProjectGuid>{43DF6037-DBE4-4468-9A50-4311495F3C86}</ProjectGuid>
+    <RootNamespace>foo_spider_monkey_panel</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseOfMfc>false</UseOfMfc>
+    <UseOfAtl>false</UseOfAtl>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Label="Vcpkg">
+    <VcpkgUseStatic>true</VcpkgUseStatic>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(IncludePath);..\foobar2000-sdk;..\foobar2000-sdk\foobar2000;..\scintilla\lexilla\include;..\scintilla\scintilla\include;..\mozjs\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp23</LanguageStandard>
+      <AdditionalOptions>/Zm200 /Zc:char8_t- /utf-8 /Zc:preprocessor %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <DisableSpecificWarnings>5105;26812;33005</DisableSpecificWarnings>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <EnforceTypeConversionRules>true</EnforceTypeConversionRules>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>GdiPlus.lib;shlwapi.lib;WinMM.lib;Imm32.lib;uxtheme.lib;Windowscodecs.lib;CRYPT32.lib;Ws2_32.lib;iphlpapi.lib;secur32.lib;../foobar2000-sdk/foobar2000/shared/shared-$(Platform).lib;../mozjs/mozjs-102.lib;bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <StringPooling>true</StringPooling>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <WarningLevel>Level4</WarningLevel>
+      <PrecompiledHeaderFile>PCH.hpp</PrecompiledHeaderFile>
+    </ClCompile>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+    </ResourceCompile>
+    <Link>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+    <Midl>
+      <TypeLibraryName>$(ProjectDir)resources\$(ProjectName).tlb</TypeLibraryName>
+      <OutputDirectory>$(ProjectDir)ComUtils</OutputDirectory>
+    </Midl>
+    <PostBuildEvent>
+      <Command>set dist_path=$(SolutionDir)..\dist\
+set mozjs_dir=$(SolutionDir)..\mozjs\
+copy /Y "$(TargetPath)" "%dist_path%"
+copy /Y "$(TargetDir)$(TargetName).pdb" "%dist_path%"
+copy /Y "%mozjs_dir%mozjs-102.dll" "%dist_path%"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Async\DownloadFileAsync.cpp" />
+    <ClCompile Include="Async\HTTPRequestAsync.cpp" />
+    <ClCompile Include="Component.cpp" />
+    <ClCompile Include="ComUtils\com_destruction_handler.cpp" />
+    <ClCompile Include="ComUtils\drag_image.cpp" />
+    <ClCompile Include="ComUtils\drag_utils.cpp" />
+    <ClCompile Include="ComUtils\drop_source_impl.cpp" />
+    <ClCompile Include="ComUtils\drop_target_impl.cpp" />
+    <ClCompile Include="ComUtils\file_drop_target.cpp" />
+    <ClCompile Include="ComUtils\track_drop_target.cpp" />
+    <ClCompile Include="Config\advanced_config.cpp" />
+    <ClCompile Include="Config\delayed_package_utils.cpp" />
+    <ClCompile Include="Config\package_utils.cpp" />
+    <ClCompile Include="Config\panel_config.cpp" />
+    <ClCompile Include="Config\parsed_panel_config.cpp" />
+    <ClCompile Include="FB2K\AlbumArtStatic.cpp" />
+    <ClCompile Include="FB2K\API.cpp" />
+    <ClCompile Include="FB2K\Attach.cpp" />
+    <ClCompile Include="FB2K\Callbacks\ConfigObjectNotify.cpp" />
+    <ClCompile Include="FB2K\Callbacks\ConsoleNotify.cpp" />
+    <ClCompile Include="FB2K\Callbacks\DSPConfigCallback.cpp" />
+    <ClCompile Include="FB2K\Callbacks\LibraryCallback.cpp" />
+    <ClCompile Include="FB2K\Callbacks\MainMenuCallback.cpp" />
+    <ClCompile Include="FB2K\Callbacks\MetadbIOCallback.cpp" />
+    <ClCompile Include="FB2K\Callbacks\OutputConfigChangeCallback.cpp" />
+    <ClCompile Include="FB2K\Callbacks\PlaybackQueueCallback.cpp" />
+    <ClCompile Include="FB2K\Callbacks\PlaybackStatisticsCollector.cpp" />
+    <ClCompile Include="FB2K\Callbacks\PlayCallbackStatic.cpp" />
+    <ClCompile Include="FB2K\Callbacks\PlaylistCallbackStatic.cpp" />
+    <ClCompile Include="FB2K\Callbacks\ReplaygainCoreSettingsNotify.cpp" />
+    <ClCompile Include="FB2K\Callbacks\UISelectionCallback.cpp" />
+    <ClCompile Include="FB2K\ContextMenuCommand.cpp" />
+    <ClCompile Include="FB2K\MainMenuCommand.cpp" />
+    <ClCompile Include="FB2K\PlaylistLock.cpp" />
+    <ClCompile Include="FB2K\ProcessLocationsNotify.cpp" />
+    <ClCompile Include="FB2K\TagWriter.cpp" />
+    <ClCompile Include="Helpers\FileHelper.cpp" />
+    <ClCompile Include="Helpers\StackBlur.cpp" />
+    <ClCompile Include="Helpers\TextFile.cpp" />
+    <ClCompile Include="InitQuit.cpp" />
+    <ClCompile Include="Interfaces\active_x_object.cpp" />
+    <ClCompile Include="Interfaces\active_x_object_iterator.cpp" />
+    <ClCompile Include="Interfaces\context_menu_manager.cpp" />
+    <ClCompile Include="Interfaces\drop_source_action.cpp" />
+    <ClCompile Include="Interfaces\enumerator.cpp" />
+    <ClCompile Include="Interfaces\fb_audio_chunk.cpp" />
+    <ClCompile Include="Interfaces\fb_file_info.cpp" />
+    <ClCompile Include="Interfaces\fb_metadb_handle.cpp" />
+    <ClCompile Include="Interfaces\fb_metadb_handle_list.cpp" />
+    <ClCompile Include="Interfaces\fb_metadb_handle_list_iterator.cpp" />
+    <ClCompile Include="Interfaces\fb_playback_queue_item.cpp" />
+    <ClCompile Include="Interfaces\fb_playlist_recycler.cpp" />
+    <ClCompile Include="Interfaces\fb_profiler.cpp" />
+    <ClCompile Include="Interfaces\fb_title_format.cpp" />
+    <ClCompile Include="Interfaces\fb_tooltip.cpp" />
+    <ClCompile Include="Interfaces\fb_ui_selection_holder.cpp" />
+    <ClCompile Include="Interfaces\gdi_bitmap.cpp" />
+    <ClCompile Include="Interfaces\gdi_font.cpp" />
+    <ClCompile Include="Interfaces\gdi_graphics.cpp" />
+    <ClCompile Include="Interfaces\gdi_raw_bitmap.cpp" />
+    <ClCompile Include="Interfaces\main_menu_manager.cpp" />
+    <ClCompile Include="Interfaces\measure_string_info.cpp" />
+    <ClCompile Include="Interfaces\menu_object.cpp" />
+    <ClCompile Include="Interfaces\theme_manager.cpp" />
+    <ClCompile Include="JsBackend\cached_utf8_paths_hack.cpp" />
+    <ClCompile Include="JsBackend\com_convert.cpp" />
+    <ClCompile Include="JsBackend\Events\event.cpp" />
+    <ClCompile Include="JsBackend\Events\event_dispatcher.cpp" />
+    <ClCompile Include="JsBackend\Events\event_drag.cpp" />
+    <ClCompile Include="JsBackend\Events\event_mouse.cpp" />
+    <ClCompile Include="JsBackend\Events\event_notify_others.cpp" />
+    <ClCompile Include="JsBackend\Events\task_controller.cpp" />
+    <ClCompile Include="JsBackend\global_heap_manager.cpp" />
+    <ClCompile Include="JsBackend\global_object.cpp" />
+    <ClCompile Include="JsBackend\heartbeat_window.cpp" />
+    <ClCompile Include="JsBackend\js_art_helpers.cpp" />
+    <ClCompile Include="JsBackend\js_container.cpp" />
+    <ClCompile Include="JsBackend\js_engine.cpp" />
+    <ClCompile Include="JsBackend\js_error_helper.cpp" />
+    <ClCompile Include="JsBackend\js_error_scope.cpp" />
+    <ClCompile Include="JsBackend\js_gc.cpp" />
+    <ClCompile Include="JsBackend\js_image_helpers.cpp" />
+    <ClCompile Include="JsBackend\js_monitor.cpp" />
+    <ClCompile Include="JsBackend\js_object_helper.cpp" />
+    <ClCompile Include="JsBackend\js_realm_inner.cpp" />
+    <ClCompile Include="JsBackend\js_script_cache.cpp" />
+    <ClCompile Include="JsBackend\js_to_native.cpp" />
+    <ClCompile Include="JsBackend\native_to_js.cpp" />
+    <ClCompile Include="JsBackend\Timeout\timeout.cpp" />
+    <ClCompile Include="JsBackend\Timeout\timeout_executor.cpp" />
+    <ClCompile Include="JsBackend\Timeout\timeout_manager.cpp" />
+    <ClCompile Include="JsBackend\Timeout\timer_manager_native.cpp" />
+    <ClCompile Include="JsBackend\Timeout\timer_native.cpp" />
+    <ClCompile Include="Namespaces\console.cpp" />
+    <ClCompile Include="Namespaces\fb.cpp" />
+    <ClCompile Include="Namespaces\gdi.cpp" />
+    <ClCompile Include="Namespaces\plman.cpp" />
+    <ClCompile Include="Namespaces\utils.cpp" />
+    <ClCompile Include="Namespaces\window.cpp" />
+    <ClCompile Include="Panel\edit_script.cpp" />
+    <ClCompile Include="Panel\modal_blocking_scope.cpp" />
+    <ClCompile Include="Panel\PanelBase.cpp" />
+    <ClCompile Include="Panel\PanelCUI.cpp" />
+    <ClCompile Include="Panel\PanelDUI.cpp" />
+    <ClCompile Include="Paths.cpp" />
+    <ClCompile Include="PCH.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="UI\Config\ui_conf.cpp" />
+    <ClCompile Include="UI\Config\ui_conf_tab_package.cpp" />
+    <ClCompile Include="UI\Config\ui_conf_tab_script_source.cpp" />
+    <ClCompile Include="UI\DialogProperties.cpp" />
+    <ClCompile Include="UI\PropertyList.cpp" />
+    <ClCompile Include="UI\Scintilla\DialogEditor.cpp" />
+    <ClCompile Include="UI\Scintilla\DialogFindReplace.cpp" />
+    <ClCompile Include="UI\Scintilla\DialogGoto.cpp" />
+    <ClCompile Include="UI\Scintilla\DialogStyle.cpp" />
+    <ClCompile Include="UI\Scintilla\Scintilla.cpp" />
+    <ClCompile Include="UI\Scintilla\ScintillaConfig.cpp" />
+    <ClCompile Include="UI\ui_edit_in_progress.cpp" />
+    <ClCompile Include="UI\ui_html.cpp">
+      <MultiProcessorCompilation Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</MultiProcessorCompilation>
+    </ClCompile>
+    <ClCompile Include="UI\ui_input_box.cpp" />
+    <ClCompile Include="UI\ui_package_manager.cpp" />
+    <ClCompile Include="UI\ui_slow_script.cpp" />
+    <ClCompile Include="Utils\edit_text.cpp" />
+    <ClCompile Include="Utils\error_helpers.cpp" />
+    <ClCompile Include="Utils\error_popup.cpp" />
+    <ClCompile Include="Utils\guid_helpers.cpp" />
+    <ClCompile Include="Utils\hook_handler.cpp" />
+    <ClCompile Include="Utils\image_helpers.cpp" />
+    <ClCompile Include="Utils\MainMenuCommands_Help.cpp" />
+    <ClCompile Include="Utils\mainmenu_dynamic.cpp" />
+    <ClCompile Include="Utils\menu_helpers.cpp" />
+    <ClCompile Include="Utils\thread_pool.cpp" />
+    <ClCompile Include="Utils\unicode.cpp" />
+    <ClCompile Include="Utils\winapi_error_helpers.cpp" />
+    <ClCompile Include="Utils\zip_utils.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Async\DownloadFileAsync.hpp" />
+    <ClInclude Include="Async\GetAlbumArtAsync.hpp" />
+    <ClInclude Include="Async\HTTPRequestAsync.hpp" />
+    <ClInclude Include="Async\LoadImageAsync.hpp" />
+    <ClInclude Include="Component.hpp" />
+    <ClInclude Include="ComUtils\com_destruction_handler.h" />
+    <ClInclude Include="ComUtils\com_tools.h" />
+    <ClInclude Include="ComUtils\dispatch_ptr.h" />
+    <ClInclude Include="ComUtils\drag_image.h" />
+    <ClInclude Include="ComUtils\drag_utils.h" />
+    <ClInclude Include="ComUtils\drop_source_impl.h" />
+    <ClInclude Include="ComUtils\drop_target_impl.h" />
+    <ClInclude Include="ComUtils\file_drop_target.h" />
+    <ClInclude Include="ComUtils\track_drop_target.h" />
+    <ClInclude Include="Config\advanced_config.h" />
+    <ClInclude Include="Config\delayed_package_utils.h" />
+    <ClInclude Include="Config\package_utils.h" />
+    <ClInclude Include="Config\panel_config.h" />
+    <ClInclude Include="Config\parsed_panel_config.h" />
+    <ClInclude Include="FB2K\AlbumArtStatic.hpp" />
+    <ClInclude Include="FB2K\API.hpp" />
+    <ClInclude Include="FB2K\Attach.hpp" />
+    <ClInclude Include="FB2K\ContextMenuCommand.hpp" />
+    <ClInclude Include="FB2K\FileInfoFilter.hpp" />
+    <ClInclude Include="FB2K\MainMenuCommand.hpp" />
+    <ClInclude Include="FB2K\PlaylistLock.hpp" />
+    <ClInclude Include="FB2K\ProcessLocationsNotify.hpp" />
+    <ClInclude Include="FB2K\TagWriter.hpp" />
+    <ClInclude Include="GUIDS.hpp" />
+    <ClInclude Include="Helpers\CustomSort.hpp" />
+    <ClInclude Include="Helpers\DirectoryIterator.hpp" />
+    <ClInclude Include="Helpers\EstimateLineWrap.hpp" />
+    <ClInclude Include="Helpers\FileDialog.hpp" />
+    <ClInclude Include="Helpers\FileHelper.hpp" />
+    <ClInclude Include="Helpers\FontHelper.hpp" />
+    <ClInclude Include="Helpers\Helpers.hpp" />
+    <ClInclude Include="Helpers\KMeans.hpp" />
+    <ClInclude Include="Helpers\StackBlur.hpp" />
+    <ClInclude Include="Helpers\String.hpp" />
+    <ClInclude Include="Helpers\TextFile.hpp" />
+    <ClInclude Include="Interfaces\active_x_object.h" />
+    <ClInclude Include="Interfaces\active_x_object_iterator.h" />
+    <ClInclude Include="Interfaces\context_menu_manager.h" />
+    <ClInclude Include="Interfaces\drop_source_action.h" />
+    <ClInclude Include="Interfaces\enumerator.h" />
+    <ClInclude Include="Interfaces\fb_audio_chunk.h" />
+    <ClInclude Include="Interfaces\fb_file_info.h" />
+    <ClInclude Include="Interfaces\fb_metadb_handle.h" />
+    <ClInclude Include="Interfaces\fb_metadb_handle_list.h" />
+    <ClInclude Include="Interfaces\fb_metadb_handle_list_iterator.h" />
+    <ClInclude Include="Interfaces\fb_playback_queue_item.h" />
+    <ClInclude Include="Interfaces\fb_playlist_recycler.h" />
+    <ClInclude Include="Interfaces\fb_profiler.h" />
+    <ClInclude Include="Interfaces\fb_title_format.h" />
+    <ClInclude Include="Interfaces\fb_tooltip.h" />
+    <ClInclude Include="Interfaces\fb_ui_selection_holder.h" />
+    <ClInclude Include="Interfaces\gdi_bitmap.h" />
+    <ClInclude Include="Interfaces\gdi_font.h" />
+    <ClInclude Include="Interfaces\gdi_graphics.h" />
+    <ClInclude Include="Interfaces\gdi_raw_bitmap.h" />
+    <ClInclude Include="Interfaces\main_menu_manager.h" />
+    <ClInclude Include="Interfaces\measure_string_info.h" />
+    <ClInclude Include="Interfaces\menu_object.h" />
+    <ClInclude Include="Interfaces\theme_manager.h" />
+    <ClInclude Include="JsBackend\cached_utf8_paths_hack.h" />
+    <ClInclude Include="JsBackend\com_convert.h" />
+    <ClInclude Include="JsBackend\Events\event.h" />
+    <ClInclude Include="JsBackend\Events\event_dispatcher.h" />
+    <ClInclude Include="JsBackend\Events\event_drag.h" />
+    <ClInclude Include="JsBackend\Events\event_ids.h" />
+    <ClInclude Include="JsBackend\Events\event_js_callback.h" />
+    <ClInclude Include="JsBackend\Events\event_mouse.h" />
+    <ClInclude Include="JsBackend\Events\event_notify_others.h" />
+    <ClInclude Include="JsBackend\Events\task_controller.h" />
+    <ClInclude Include="JsBackend\global_heap_manager.h" />
+    <ClInclude Include="JsBackend\global_object.h" />
+    <ClInclude Include="JsBackend\heartbeat_window.h" />
+    <ClInclude Include="JsBackend\js_art_helpers.h" />
+    <ClInclude Include="JsBackend\js_async_task.h" />
+    <ClInclude Include="JsBackend\js_container.h" />
+    <ClInclude Include="JsBackend\js_engine.h" />
+    <ClInclude Include="JsBackend\js_error_helper.h" />
+    <ClInclude Include="JsBackend\js_error_scope.h" />
+    <ClInclude Include="JsBackend\js_gc.h" />
+    <ClInclude Include="JsBackend\js_heap_helper.h" />
+    <ClInclude Include="JsBackend\js_image_helpers.h" />
+    <ClInclude Include="JsBackend\js_monitor.h" />
+    <ClInclude Include="JsBackend\js_object_helper.h" />
+    <ClInclude Include="JsBackend\js_property_helper.h" />
+    <ClInclude Include="JsBackend\js_prototype_helpers.h" />
+    <ClInclude Include="JsBackend\js_realm_inner.h" />
+    <ClInclude Include="JsBackend\js_script_cache.h" />
+    <ClInclude Include="JsBackend\js_to_native.h" />
+    <ClInclude Include="JsBackend\js_to_native_invoker.h" />
+    <ClInclude Include="JsBackend\native_to_js.h" />
+    <ClInclude Include="JsBackend\native_to_js_invoker.h" />
+    <ClInclude Include="JsBackend\object_base.h" />
+    <ClInclude Include="JsBackend\prototype_ids.h" />
+    <ClInclude Include="JsBackend\Timeout\timeout.h" />
+    <ClInclude Include="JsBackend\Timeout\timeout_executor.h" />
+    <ClInclude Include="JsBackend\Timeout\timeout_manager.h" />
+    <ClInclude Include="JsBackend\Timeout\timer_interface_fwd.h" />
+    <ClInclude Include="JsBackend\Timeout\timer_manager_native.h" />
+    <ClInclude Include="JsBackend\Timeout\timer_native.h" />
+    <ClInclude Include="MozJS.hpp" />
+    <ClInclude Include="Namespaces\console.h" />
+    <ClInclude Include="Namespaces\fb.h" />
+    <ClInclude Include="Namespaces\gdi.h" />
+    <ClInclude Include="Namespaces\plman.h" />
+    <ClInclude Include="Namespaces\utils.h" />
+    <ClInclude Include="Namespaces\window.h" />
+    <ClInclude Include="Panel\drag_action_params.h" />
+    <ClInclude Include="Panel\edit_script.h" />
+    <ClInclude Include="Panel\modal_blocking_scope.h" />
+    <ClInclude Include="Panel\PanelBase.h" />
+    <ClInclude Include="Panel\user_message.h" />
+    <ClInclude Include="Paths.hpp" />
+    <ClInclude Include="PCH.hpp" />
+    <ClInclude Include="Resources\resource.h" />
+    <ClInclude Include="SpiderMonkey.hpp" />
+    <ClInclude Include="UI\Config\ui_conf.h" />
+    <ClInclude Include="UI\Config\ui_conf_tab_package.h" />
+    <ClInclude Include="UI\Config\ui_conf_tab_script_source.h" />
+    <ClInclude Include="UI\DialogProperties.hpp" />
+    <ClInclude Include="UI\PropertyList.hpp" />
+    <ClInclude Include="UI\Scintilla\DialogEditor.hpp" />
+    <ClInclude Include="UI\Scintilla\DialogFindReplace.hpp" />
+    <ClInclude Include="UI\Scintilla\DialogGoto.hpp" />
+    <ClInclude Include="UI\Scintilla\DialogStyle.hpp" />
+    <ClInclude Include="UI\Scintilla\KeyHook.hpp" />
+    <ClInclude Include="UI\Scintilla\Scintilla.hpp" />
+    <ClInclude Include="UI\Scintilla\ScintillaConfig.hpp" />
+    <ClInclude Include="UI\Scintilla\ScintillaImpl.hpp" />
+    <ClInclude Include="UI\ui_edit_in_progress.h" />
+    <ClInclude Include="UI\ui_html.h" />
+    <ClInclude Include="UI\ui_input_box.h" />
+    <ClInclude Include="UI\ui_package_manager.h" />
+    <ClInclude Include="UI\ui_slow_script.h" />
+    <ClInclude Include="Utils\colour_helpers.h" />
+    <ClInclude Include="Utils\edit_text.h" />
+    <ClInclude Include="Utils\error_helpers.h" />
+    <ClInclude Include="Utils\error_popup.h" />
+    <ClInclude Include="Utils\guid_helpers.h" />
+    <ClInclude Include="Utils\hook_handler.h" />
+    <ClInclude Include="Utils\image_helpers.h" />
+    <ClInclude Include="Utils\js_exception.h" />
+    <ClInclude Include="Utils\mainmenu_dynamic.h" />
+    <ClInclude Include="Utils\menu_helpers.h" />
+    <ClInclude Include="Utils\qwr_exception.h" />
+    <ClInclude Include="Utils\thread_pool.h" />
+    <ClInclude Include="Utils\type_traits.h" />
+    <ClInclude Include="Utils\ui_ddx.h" />
+    <ClInclude Include="Utils\unicode.h" />
+    <ClInclude Include="Utils\winapi_error_helpers.h" />
+    <ClInclude Include="Utils\zip_utils.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\foobar2000-sdk\columns_ui-sdk\columns_ui-sdk.vcxproj">
+      <Project>{93ec0ede-01cd-4fb0-b8e8-4f2a027e026e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\foobar2000-sdk\foobar2000\foobar2000_component_client\foobar2000_component_client.vcxproj">
+      <Project>{71ad2674-065b-48f5-b8b0-e1f9d3892081}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\foobar2000-sdk\foobar2000\helpers\foobar2000_sdk_helpers.vcxproj">
+      <Project>{ee47764e-a202-4f85-a767-abdab4aff35f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\foobar2000-sdk\foobar2000\SDK\foobar2000_SDK.vcxproj">
+      <Project>{e8091321-d79d-4575-86ef-064ea1a4a20d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\foobar2000-sdk\libPPUI\libPPUI.vcxproj">
+      <Project>{7729eb82-4069-4414-964b-ad399091a03f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\foobar2000-sdk\pfc\pfc.vcxproj">
+      <Project>{ebfffb4e-261d-44d3-b89c-957b31a0bf9c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\scintilla\lexilla\src\Lexilla.vcxproj">
+      <Project>{e541c9be-13bc-4ce6-a0a4-31145f51a2c1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\scintilla\scintilla\win32\Scintilla.vcxproj">
+      <Project>{19cca8b8-46b9-4609-b7ce-198da19f07bd}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="cpp.hint" />
+    <None Include="Resources\cfgBright.cfg" />
+    <None Include="Resources\cfgDarkGray.cfg" />
+    <None Include="Resources\cfgDefault.cfg" />
+    <None Include="Resources\cfgRubyBlue.cfg" />
+    <None Include="Resources\default_script.js" />
+    <None Include="Resources\recovery_package_json.json" />
+    <None Include="Resources\recovery_package_script.js" />
+    <None Include="Resources\scintilla_component.api" />
+    <None Include="Resources\scintilla_js.api" />
+  </ItemGroup>
+  <ItemGroup>
+    <Midl Include="ComUtils\com_interface.idl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resources\foo_spider_monkey_panel.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
